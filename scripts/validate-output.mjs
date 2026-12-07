@@ -5,7 +5,7 @@ const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1
 const anchors = [...html.matchAll(/\bhref="#([^"]+)"/g)].map((match) => match[1]);
 const checks = {
   'document language is pt-BR': /<html lang="pt-BR"/.test(html),
-  'recipe quantities are present': ['100 ml', '2 colheres', '1 colher'].every((text) => html.includes(text)),
+  'recipe ingredients have the correct quantities and order': /<h3>Água morna<\/h3>\s*<p[^>]*>6 colheres<\/p>[\s\S]*?<h3>Açúcar<\/h3>\s*<p[^>]*>2 colheres<\/p>[\s\S]*?<h3>Detergente<\/h3>\s*<p[^>]*>1 colher<\/p>/.test(html),
   'redesigned hero and call to action are rendered': ['Prepare a mistura', 'solte a magia!', 'Vamos preparar!'].every((text) => html.includes(text)),
   'tutorial empty state is rendered': html.includes('Estamos preparando vídeos cheios de magia!'),
   'unpublished tutorials load no video embed': !/youtube\.com\/embed|youtu\.be/.test(html),
